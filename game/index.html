@@ -245,8 +245,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.he
  for(const g of geese)D.push([g.y,()=>goose(g)]);for(const b of bikes)D.push([b.y,()=>bike(b)]);
  D.push([P.y,()=>{if(P.inv>0&&Math.floor(time*16)%2)return;dog(P.x,P.y,P.dir,1,'#d9a441',P.walk,1,0)}]);
  D.sort((a,b)=>a[0]-b[0]);const x0=cam.x-80,x1=cam.x+vw+80,y0=cam.y-40,y1=cam.y+vh+260;for(const d of D)if(d[0]>y0&&d[0]<y1)d[1]();
- if(mode==='play'){ctx.font='900 12px Nunito,sans-serif';const nw=ctx.measureText(nm()).width+14,ny=P.y-52;ctx.fillStyle='rgba(18,30,20,.78)';ctx.beginPath();ctx.roundRect(P.x-nw/2,ny-9,nw,18,9);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(nm(),P.x,ny+.5)}
- for(const p of pups){if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<130)bubble(p.x,p.y-30+Math.sin(time*3+p.b)*2,t('ask'));else if(p.st==='follow'&&p.sayT>0)bubble(p.x,p.y-30,t('thx'))}
+  for(const p of pups){if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<130)bubble(p.x,p.y-30+Math.sin(time*3+p.b)*2,t('ask'));else if(p.st==='follow'&&p.sayT>0)bubble(p.x,p.y-30,t('thx'))}
  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/.7);E(p.x,p.y,3,3,p.c)}ctx.globalAlpha=1;
  ctx.setTransform(dpr,0,0,dpr,0,0);const n=night();if(n>0){const px=(P.x-cam.x)*sc,py=(P.y-cam.y-14)*sc,gr=ctx.createRadialGradient(px,py,90*sc,px,py,380*sc);gr.addColorStop(0,'rgba(14,18,60,0)');gr.addColorStop(1,`rgba(14,18,60,${.6*n})`);ctx.fillStyle=`rgba(255,120,40,${.12*Math.min(1,n*2)*(1-n)})`;ctx.fillRect(0,0,VW,VH);ctx.fillStyle=gr;ctx.fillRect(0,0,VW,VH)}
  if(mode==='play'&&order.length){const hx=(drop.x-cam.x)*sc,hy=(drop.y-cam.y)*sc;if(hx<0||hy<60||hx>VW||hy>VH){const cx=VW/2,cy=VH/2,a=Math.atan2(hy-cy,hx-cx),m=Math.min((VW/2-36)/Math.abs(Math.cos(a)||1e-6),(VH/2-50)/Math.abs(Math.sin(a)||1e-6)),ax=cx+Math.cos(a)*m,ay=cy+Math.sin(a)*m;
