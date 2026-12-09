@@ -45,6 +45,7 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 .lang button{min-height:40px;min-width:56px;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--cink);font:900 14px Nunito;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--cink);color:var(--card);border-color:var(--cink)}
 .nm{display:block;text-align:left;font-weight:900;margin:0 0 4px}#dn{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--soft);background:transparent;color:inherit;font:800 17px Nunito,sans-serif;padding:8px 14px;margin-bottom:6px;user-select:text;-webkit-user-select:text;touch-action:manipulation}#dn:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--cink);box-shadow:none;border:2px solid var(--soft);font-size:16px;min-height:48px;margin-top:10px}
 .keys{font-size:13px;color:var(--soft);margin-top:10px}
 @media(max-width:600px){#hud{font-size:13px}.pill{padding:4px 9px;height:30px}#sniff{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -65,8 +66,8 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 <script>
 {
 const L={
-nl:{tag:'Een reddingshond-avontuur',h1:'Help {n}, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',ask:'Kun je me helpen terug naar het asiel?',thx:'Dankjewel, {n}!',nameL:'Hoe heet je hond?',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
-en:{tag:'A rescue dog adventure',h1:'Help {n} the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',ask:'Can you help me get back to the shelter?',thx:'Thank you, {n}!',nameL:"What's your dog's name?",saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
+nl:{tag:'Een reddingshond-avontuur',h1:'Help {n}, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',retry:n=>'Probeer level '+n+' opnieuw',keep:n=>'Je blijft op level '+n+', maar de geredde pups zijn weer weg.',fresh:'Opnieuw vanaf level 1',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',ask:'Kun je me helpen terug naar het asiel?',thx:'Dankjewel, {n}!',nameL:'Hoe heet je hond?',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
+en:{tag:'A rescue dog adventure',h1:'Help {n} the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',retry:n=>'Try level '+n+' again',keep:n=>'You stay on level '+n+', but the puppies you rescued are gone again.',fresh:'Start over from level 1',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',ask:'Can you help me get back to the shelter?',thx:'Thank you, {n}!',nameL:"What's your dog's name?",saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('sn_lang')||((navigator.language||'').toLowerCase().startsWith('nl')?'nl':'en');
 let dname=(store.get('sn_name')||'').slice(0,14);const nm=()=>dname||'Bo';
@@ -114,7 +115,7 @@ const G=document.createElement('canvas');G.width=WW;G.height=WH;{const g=G.getCo
 let S,P,pups,geese,bikes,bones,trail,order,mode='title',time=0,sniffT=0,sniffCd=0,toastT=0,shake=0,joy=null,keys={},parts=[];
 const best=()=>+store.get('sn_best')||0;
 function newGame(){S={lvl:1,score:0,hearts:3,maxH:3,xp:0,plv:1,speed:175,cd:6,sniffDur:3.2};startLevel()}
-function startLevel(){const n=2+S.lvl;P={x:drop.x,y:drop.y+40,dir:1,walk:0,inv:0,mv:0};trail=[];order=[];parts=[];
+function startLevel(){S.startScore=S.score;const n=2+S.lvl;P={x:drop.x,y:drop.y+40,dir:1,walk:0,inv:0,mv:0};trail=[];order=[];parts=[];
  S.time=0;S.T=110+S.lvl*20;S.res=0;S.total=n;sniffT=0;sniffCd=0;
  pups=[];const cols=['#f4ead6','#6b4a32','#33302d','#c98b4f','#e8d27a','#9a9a9a','#d8b48a'];
  for(let i=0;i<n;i++){const s=spot((x,y)=>Math.hypot(x-drop.x,y-drop.y)>480&&pups.every(p=>Math.hypot(p.x-x,p.y-y)>300));pups.push({...s,st:'lost',c:cols[(i+S.lvl)%7],dir:Math.random()<.5?1:-1,walk:0,b:Math.random()*6})}
@@ -139,14 +140,14 @@ let hudC='';function hud(){const h=S.hearts+'/'+S.maxH+'|'+S.res+'/'+S.total+'|'
 function card(kind,extra){mode=kind==='title'?'title':'card';$('ov').style.display='grid';const b=best();let h='';
  if(kind==='title')h=`<h1>Speurneus</h1><p class="tag">${t('tag')}</p><ol class="how"><li><b>1</b><span id="how1">${esc(t('h1'))}</span></li><li><b>2</b><span>${t('h2')}</span></li><li><b>3</b><span>${t('h3')}</span></li></ol><label class="nm" for="dn">${t('nameL')}</label><input id="dn" maxlength="14" placeholder="Bo" autocomplete="off" value="${esc(dname)}"><button class="btn" id="go">${t('play')}</button><p class="keys">${t('keys')}</p>${b?`<p class="keys">${t('best')}: ${b}</p>`:''}<div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
  if(kind==='done')h=`<h2>${t('done')(S.lvl)}</h2><p>${t('saved')(S.total)}</p><p class="big">${S.score}</p><button class="btn" id="go">${t('next')}</button>`;
- if(kind==='over')h=`<h2>${extra}</h2><p>${t('score')}</p><p class="big">${S.score}</p><p>${t('best')}: ${b}</p><button class="btn" id="go">${t('again')}</button>`;
+ if(kind==='over')h=`<h2>${extra}</h2><p>${t('score')}</p><p class="big">${S.score}</p><p>${t('keep')(S.lvl)}</p><p>${t('best')}: ${b}</p><button class="btn" id="go">${t('retry')(S.lvl)}</button><button class="btn ghost" id="restart">${t('fresh')}</button>`;
  if(kind==='pause')h=`<h2>${t('paused')}</h2><button class="btn" id="go">${t('cont')}</button><div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
  $('card').innerHTML=h;$('card').dataset.k=kind;setTimeout(()=>$('go')&&$('go').focus(),50)}
 $('card').addEventListener('input',e=>{if(e.target.id!=='dn')return;dname=e.target.value.trim().slice(0,14);store.set('sn_name',dname);const h=$('how1');if(h)h.textContent=t('h1')});
 $('card').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){lang=l.dataset.l;store.set('sn_lang',lang);document.documentElement.lang=lang;hudC='';card($('card').dataset.k);return}
- if(e.target.id!=='go')return;const k=$('card').dataset.k;
+ if(e.target.id!=='go'&&e.target.id!=='restart')return;const k=$('card').dataset.k;
  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(er){}}if(AC&&AC.state==='suspended')AC.resume();
- if(k==='title'||k==='over')newGame();if(k==='done'){S.lvl++;S.hearts=Math.min(S.maxH,S.hearts+1);startLevel()}
+ if(e.target.id==='restart'||k==='title')newGame();else if(k==='over'){S.hearts=S.maxH;S.score=S.startScore;startLevel()}if(k==='done'){S.lvl++;S.hearts=Math.min(S.maxH,S.hearts+1);startLevel()}
  $('ov').style.display='none';$('hud').style.display='flex';$('sniff').style.display='flex';mode='play';last=performance.now()});
 function endGame(why){if(S.score>best())store.set('sn_best',S.score);snd(300,.5,'sawtooth',.1,90);card('over',why)}
 function doSniff(){if(mode!=='play'||sniffCd>0)return;sniffT=S.sniffDur;sniffCd=S.cd;snd(900,.15,'sine',.06,1300);snd(1000,.15,'sine',.06,1400,.18)}
@@ -164,7 +165,7 @@ let VW,VH,dpr,sc,cam={x:0,y:0};
 function resize(){dpr=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*dpr;cv.height=VH*dpr;sc=Math.max(.6,Math.min(1.25,Math.min(VW,VH)/560))}
 addEventListener('resize',resize);resize();
 function tryMove(e,dx,dy,r){if(!blocked(e.x+dx,e.y,r))e.x+=dx;if(!blocked(e.x,e.y+dy,r))e.y+=dy}
-function hit(fx,fy){if(P.inv>0)return;S.hearts--;P.inv=1.6;shake=.35;snd(220,.3,'sawtooth',.12,70);
+function hit(fx,fy){if(P.inv>0||mode!=='play')return;S.hearts--;P.inv=1.6;shake=.35;snd(220,.3,'sawtooth',.12,70);
  const d=Math.hypot(P.x-fx,P.y-fy)||1;for(let i=0;i<10;i++)tryMove(P,(P.x-fx)/d*6,(P.y-fy)/d*6,14);if(S.hearts<=0)endGame(t('overH'))}
 function upgrade(){S.plv++;S.xp=0;const k=(S.plv-2)%3;let m;
  if(k===0){S.speed*=1.1;m=t('upS')}else if(k===1){S.cd*=.8;S.sniffDur+=.6;m=t('upN')}else{S.maxH++;S.hearts=S.maxH;m=t('upH')}
