@@ -44,6 +44,7 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 .lang{display:flex;gap:6px;justify-content:center;margin-top:14px}
 .lang button{min-height:40px;min-width:56px;border-radius:12px;border:2px solid var(--soft);background:transparent;color:var(--cink);font:900 14px Nunito;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--cink);color:var(--card);border-color:var(--cink)}
+.nm{display:block;text-align:left;font-weight:900;margin:0 0 4px}#dn{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--soft);background:transparent;color:inherit;font:800 17px Nunito,sans-serif;padding:8px 14px;margin-bottom:6px;user-select:text;-webkit-user-select:text;touch-action:manipulation}#dn:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 .keys{font-size:13px;color:var(--soft);margin-top:10px}
 @media(max-width:600px){#hud{font-size:13px}.pill{padding:4px 9px;height:30px}#sniff{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -64,11 +65,13 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 <script>
 {
 const L={
-nl:{tag:'Een reddingshond-avontuur',h1:'Help Bo, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',ask:'Kun je me helpen terug naar het asiel?',thx:'Dankjewel, Bo!',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
-en:{tag:'A rescue dog adventure',h1:'Help Bo the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',ask:'Can you help me get back to the shelter?',thx:'Thank you, Bo!',saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
+nl:{tag:'Een reddingshond-avontuur',h1:'Help {n}, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',ask:'Kun je me helpen terug naar het asiel?',thx:'Dankjewel, {n}!',nameL:'Hoe heet je hond?',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
+en:{tag:'A rescue dog adventure',h1:'Help {n} the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',ask:'Can you help me get back to the shelter?',thx:'Thank you, {n}!',nameL:"What's your dog's name?",saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('sn_lang')||((navigator.language||'').toLowerCase().startsWith('nl')?'nl':'en');
-const t=k=>L[lang][k];
+let dname=(store.get('sn_name')||'').slice(0,14);const nm=()=>dname||'Bo';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const t=k=>{const v=L[lang][k];return typeof v==='string'?v.replace(/\{n\}/g,nm()):v};
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
@@ -134,11 +137,12 @@ let hudC='';function hud(){const h=S.hearts+'/'+S.maxH+'|'+S.res+'/'+S.total+'|'
  $('sniff').style.setProperty('--p',(sniffCd>0?100-sniffCd/S.cd*100:100)+'%')}
 // cards
 function card(kind,extra){mode=kind==='title'?'title':'card';$('ov').style.display='grid';const b=best();let h='';
- if(kind==='title')h=`<h1>Speurneus</h1><p class="tag">${t('tag')}</p><ol class="how"><li><b>1</b><span>${t('h1')}</span></li><li><b>2</b><span>${t('h2')}</span></li><li><b>3</b><span>${t('h3')}</span></li></ol><button class="btn" id="go">${t('play')}</button><p class="keys">${t('keys')}</p>${b?`<p class="keys">${t('best')}: ${b}</p>`:''}<div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
+ if(kind==='title')h=`<h1>Speurneus</h1><p class="tag">${t('tag')}</p><ol class="how"><li><b>1</b><span id="how1">${esc(t('h1'))}</span></li><li><b>2</b><span>${t('h2')}</span></li><li><b>3</b><span>${t('h3')}</span></li></ol><label class="nm" for="dn">${t('nameL')}</label><input id="dn" maxlength="14" placeholder="Bo" autocomplete="off" value="${esc(dname)}"><button class="btn" id="go">${t('play')}</button><p class="keys">${t('keys')}</p>${b?`<p class="keys">${t('best')}: ${b}</p>`:''}<div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
  if(kind==='done')h=`<h2>${t('done')(S.lvl)}</h2><p>${t('saved')(S.total)}</p><p class="big">${S.score}</p><button class="btn" id="go">${t('next')}</button>`;
  if(kind==='over')h=`<h2>${extra}</h2><p>${t('score')}</p><p class="big">${S.score}</p><p>${t('best')}: ${b}</p><button class="btn" id="go">${t('again')}</button>`;
  if(kind==='pause')h=`<h2>${t('paused')}</h2><button class="btn" id="go">${t('cont')}</button><div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
  $('card').innerHTML=h;$('card').dataset.k=kind;setTimeout(()=>$('go')&&$('go').focus(),50)}
+$('card').addEventListener('input',e=>{if(e.target.id!=='dn')return;dname=e.target.value.trim().slice(0,14);store.set('sn_name',dname);const h=$('how1');if(h)h.textContent=t('h1')});
 $('card').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){lang=l.dataset.l;store.set('sn_lang',lang);document.documentElement.lang=lang;hudC='';card($('card').dataset.k);return}
  if(e.target.id!=='go')return;const k=$('card').dataset.k;
  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(er){}}if(AC&&AC.state==='suspended')AC.resume();
@@ -148,7 +152,7 @@ function endGame(why){if(S.score>best())store.set('sn_best',S.score);snd(300,.5,
 function doSniff(){if(mode!=='play'||sniffCd>0)return;sniffT=S.sniffDur;sniffCd=S.cd;snd(900,.15,'sine',.06,1300);snd(1000,.15,'sine',.06,1400,.18)}
 $('sniff').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();doSniff()});
 $('pause').addEventListener('click',()=>{if(mode==='play')card('pause')});
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(e.key===' '||e.key==='e'){doSniff();e.preventDefault()}if(e.key==='Escape'&&mode==='play')card('pause');if(e.key==='Enter'&&mode!=='play'&&$('go'))$('go').click()});
+addEventListener('keydown',e=>{if(e.target.id==='dn'){if(e.key==='Enter')$('go').click();return}keys[e.key.toLowerCase()]=1;if(e.key===' '||e.key==='e'){doSniff();e.preventDefault()}if(e.key==='Escape'&&mode==='play')card('pause');if(e.key==='Enter'&&mode!=='play'&&$('go'))$('go').click()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 addEventListener('blur',()=>{keys={};if(mode==='play')card('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')card('pause')});
@@ -241,6 +245,7 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.he
  for(const g of geese)D.push([g.y,()=>goose(g)]);for(const b of bikes)D.push([b.y,()=>bike(b)]);
  D.push([P.y,()=>{if(P.inv>0&&Math.floor(time*16)%2)return;dog(P.x,P.y,P.dir,1,'#d9a441',P.walk,1,0)}]);
  D.sort((a,b)=>a[0]-b[0]);const x0=cam.x-80,x1=cam.x+vw+80,y0=cam.y-40,y1=cam.y+vh+260;for(const d of D)if(d[0]>y0&&d[0]<y1)d[1]();
+ if(mode==='play'){ctx.font='900 12px Nunito,sans-serif';const nw=ctx.measureText(nm()).width+14,ny=P.y-52;ctx.fillStyle='rgba(18,30,20,.78)';ctx.beginPath();ctx.roundRect(P.x-nw/2,ny-9,nw,18,9);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(nm(),P.x,ny+.5)}
  for(const p of pups){if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<130)bubble(p.x,p.y-30+Math.sin(time*3+p.b)*2,t('ask'));else if(p.st==='follow'&&p.sayT>0)bubble(p.x,p.y-30,t('thx'))}
  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/.7);E(p.x,p.y,3,3,p.c)}ctx.globalAlpha=1;
  ctx.setTransform(dpr,0,0,dpr,0,0);const n=night();if(n>0){const px=(P.x-cam.x)*sc,py=(P.y-cam.y-14)*sc,gr=ctx.createRadialGradient(px,py,90*sc,px,py,380*sc);gr.addColorStop(0,'rgba(14,18,60,0)');gr.addColorStop(1,`rgba(14,18,60,${.6*n})`);ctx.fillStyle=`rgba(255,120,40,${.12*Math.min(1,n*2)*(1-n)})`;ctx.fillRect(0,0,VW,VH);ctx.fillStyle=gr;ctx.fillRect(0,0,VW,VH)}
