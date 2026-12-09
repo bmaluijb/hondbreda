@@ -64,11 +64,12 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 <script>
 {
 const L={
-nl:{tag:'Een reddingshond-avontuur',h1:'Help Bo, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
-en:{tag:'A rescue dog adventure',h1:'Help Bo the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
+nl:{tag:'Een reddingshond-avontuur',h1:'Help Bo, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',ask:'Kun je me helpen terug naar het asiel?',thx:'Dankjewel, Bo!',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
+en:{tag:'A rescue dog adventure',h1:'Help Bo the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',ask:'Can you help me get back to the shelter?',thx:'Thank you, Bo!',saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('sn_lang')||((navigator.language||'').toLowerCase().startsWith('nl')?'nl':'en');
 const t=k=>L[lang][k];
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
 const WW=2000,WH=1500;
@@ -172,7 +173,8 @@ function update(dt){S.time+=dt;let ix=(keys.arrowright||keys.d?1:0)-(keys.arrowl
  P.inv-=dt;sniffT-=dt;sniffCd-=dt;shake-=dt;
  order.forEach((p,i)=>{const tp=trail[Math.max(0,trail.length-1-(i+1)*13)]||[P.x,P.y],ox=p.x;p.x+=(tp[0]-p.x)*Math.min(1,dt*9);p.y+=(tp[1]-p.y)*Math.min(1,dt*9);
   if(Math.abs(p.x-ox)>.2)p.dir=p.x>ox?1:-1;p.walk+=Math.hypot(p.x-ox,0)>.1?dt*16:0});
- for(const p of pups)if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<46){p.st='follow';order.push(p);S.score+=25;bark();toast(t('found'));burst(p.x,p.y-20,'#ffd34d')}
+ for(const p of pups){if(p.sayT>0)p.sayT-=dt;const dd=Math.hypot(p.x-P.x,p.y-P.y);if(p.st==='lost'&&dd<130&&!p.asked){p.asked=1;snd(760,.18,'sine',.06,1150);snd(820,.2,'sine',.05,1250,.22)}}
+ for(const p of pups)if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<46){p.st='follow';p.sayT=2.4;order.push(p);S.score+=25;bark();toast(t('found'));burst(p.x,p.y-20,'#ffd34d')}
  if(order.length&&Math.hypot(P.x-drop.x,P.y-drop.y)<62){const k=order.length;order.forEach(p=>{p.st='home';burst(p.x,p.y-20,'#ff7a1a')});order=[];S.res+=k;S.score+=120*k;chime();toast(t('saved')(k));
   if(S.res>=S.total){if(S.score>best())store.set('sn_best',S.score);setTimeout(()=>mode==='play'&&card('done'),700)}}
  for(const b of bones)if(!b.got&&Math.hypot(b.x-P.x,b.y-P.y)<28){b.got=1;S.score+=10;S.xp++;snd(1100,.08,'square',.05);burst(b.x,b.y,'#fff');if(S.xp>=2+S.plv*2)upgrade()}
@@ -219,6 +221,11 @@ function shelterD(){const [x,y,w,h]=shelter,top=y+h-80;E(x+w/2,y+h+2,w/2+10,8,'r
  ctx.fillStyle='#7a4f2a';ctx.fillRect(x+w/2-13,y+h-36,26,36);ctx.fillStyle='#7fb6c9';ctx.fillRect(x+16,top+38,24,20);ctx.fillRect(x+w-40,top+38,24,20)}
 function paw(x,y,a,al,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=al;ctx.fillStyle=c;E(0,0,5,4,c);[[-5,-5],[-1.7,-7.5],[1.7,-7.5],[5,-5]].forEach(p=>{ctx.beginPath();ctx.arc(p[1]*-1,p[0],1.8,0,7);ctx.fill()});ctx.restore()}
 const night=()=>0;
+function bubble(x,y,txt){ctx.font='800 13px Nunito,sans-serif';const ws=txt.split(' '),ln=[];let cur='';for(const w of ws){const tr=cur?cur+' '+w:w;if(ctx.measureText(tr).width>150&&cur){ln.push(cur);cur=w}else cur=tr}ln.push(cur);
+ const bw=Math.max(...ln.map(l=>ctx.measureText(l).width))+20,bh=ln.length*17+12,bx=Math.max(cam.x+4,Math.min(x-bw/2,cam.x+VW/sc-bw-4)),by=y-bh-10;
+ ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.roundRect(bx+2,by+3,bw,bh,10);ctx.fill();ctx.fillStyle='#fff';ctx.strokeStyle='#ff7a1a';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,10);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x-7,by+bh-1);ctx.lineTo(x,by+bh+9);ctx.lineTo(x+7,by+bh-1);ctx.fill();ctx.beginPath();ctx.moveTo(x-7,by+bh);ctx.lineTo(x,by+bh+9);ctx.lineTo(x+7,by+bh);ctx.stroke();
+ ctx.fillStyle='#22301f';ctx.textAlign='center';ctx.textBaseline='top';ln.forEach((l,i)=>ctx.fillText(l,bx+bw/2,by+7+i*17))}
 function render(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);const vw=VW/sc,vh=VH/sc;
  cam.x=Math.max(0,Math.min(WW-vw,P.x-vw/2));cam.y=Math.max(0,Math.min(WH-vh,P.y-vh/2-20));if(vw>WW)cam.x=(WW-vw)/2;if(vh>WH)cam.y=(WH-vh)/2;
  const sx=shake>0?(Math.random()-.5)*8:0,sy=shake>0?(Math.random()-.5)*8:0,k=dpr*sc;ctx.setTransform(k,0,0,k,(-cam.x+sx)*k,(-cam.y+sy)*k);
@@ -230,10 +237,11 @@ function render(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.he
    ctx.shadowColor='#ffb347';ctx.shadowBlur=12;for(let i=1;i<=shown;i++){const o=i%2?7:-7;paw(P.x+ux*i*42-uy*o,P.y+uy*i*42+ux*o,a,fade*(1-i/16),tg===drop?'#ffffff':'#ffc04d')}ctx.shadowBlur=0}
   ctx.strokeStyle=`rgba(255,192,77,${sniffT/S.sniffDur*.8})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.x,P.y-14,30+(S.sniffDur-sniffT)*70,0,7);ctx.stroke()}
  const D=[];for(const q of trees)D.push([q.y,()=>tree(q)]);for(const h of houses)D.push([h.y+h.h,()=>house(h)]);D.push([church[1]+church[3],churchD],[shelter[1]+shelter[3],shelterD]);
- for(const p of pups)if(p.st!=='home')D.push([p.y,()=>{dog(p.x,p.y,p.dir,.62,p.c,p.walk,0,p.st==='lost');if(p.st==='lost'){const by=p.y-34+Math.sin(time*3+p.b)*3;E(p.x,by,9,9,'#fff');ctx.fillStyle='#ff7a1a';ctx.font='900 13px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',p.x,by+1)}}]);
+ for(const p of pups)if(p.st!=='home')D.push([p.y,()=>{dog(p.x,p.y,p.dir,.62,p.c,p.walk,0,p.st==='lost');if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)>=130){const by=p.y-34+Math.sin(time*3+p.b)*3;E(p.x,by,9,9,'#fff');ctx.fillStyle='#ff7a1a';ctx.font='900 13px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',p.x,by+1)}}]);
  for(const g of geese)D.push([g.y,()=>goose(g)]);for(const b of bikes)D.push([b.y,()=>bike(b)]);
  D.push([P.y,()=>{if(P.inv>0&&Math.floor(time*16)%2)return;dog(P.x,P.y,P.dir,1,'#d9a441',P.walk,1,0)}]);
  D.sort((a,b)=>a[0]-b[0]);const x0=cam.x-80,x1=cam.x+vw+80,y0=cam.y-40,y1=cam.y+vh+260;for(const d of D)if(d[0]>y0&&d[0]<y1)d[1]();
+ for(const p of pups){if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<130)bubble(p.x,p.y-30+Math.sin(time*3+p.b)*2,t('ask'));else if(p.st==='follow'&&p.sayT>0)bubble(p.x,p.y-30,t('thx'))}
  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/.7);E(p.x,p.y,3,3,p.c)}ctx.globalAlpha=1;
  ctx.setTransform(dpr,0,0,dpr,0,0);const n=night();if(n>0){const px=(P.x-cam.x)*sc,py=(P.y-cam.y-14)*sc,gr=ctx.createRadialGradient(px,py,90*sc,px,py,380*sc);gr.addColorStop(0,'rgba(14,18,60,0)');gr.addColorStop(1,`rgba(14,18,60,${.6*n})`);ctx.fillStyle=`rgba(255,120,40,${.12*Math.min(1,n*2)*(1-n)})`;ctx.fillRect(0,0,VW,VH);ctx.fillStyle=gr;ctx.fillRect(0,0,VW,VH)}
  if(mode==='play'&&order.length){const hx=(drop.x-cam.x)*sc,hy=(drop.y-cam.y)*sc;if(hx<0||hy<60||hx>VW||hy>VH){const cx=VW/2,cy=VH/2,a=Math.atan2(hy-cy,hx-cx),m=Math.min((VW/2-36)/Math.abs(Math.cos(a)||1e-6),(VH/2-50)/Math.abs(Math.sin(a)||1e-6)),ax=cx+Math.cos(a)*m,ay=cy+Math.sin(a)*m;
