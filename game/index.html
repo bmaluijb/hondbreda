@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Speurneus</title>
-<meta name="claude:search" content="Speurneus is a top-down action-adventure game where you play a rescue dog sniffing out lost puppies in a Dutch canal town. Follow the glowing scent trail, dodge geese and bikes, collect bones to level up, and bring every puppy back to the shelter before sunset. Bright illustrated style, plays on phone and desktop. Dog game, rescue adventure, Super Sniffer.">
+<meta name="claude:search" content="Speurneus is a top-down action-adventure game where you play a rescue dog sniffing out lost puppies in a Dutch canal town. Follow the glowing scent trail, dodge geese and bikes, collect bones to level up, and bring every puppy back to the shelter, with no time limit. Bright illustrated style, plays on phone and desktop. Dog game, rescue adventure, Super Sniffer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +55,6 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
   <div class="pill" id="hearts"></div>
   <div class="pill" id="pups"></div>
   <div class="pill" id="lvp"><span id="lv"></span><span id="xp"><i></i></span></div>
-  <div class="pill" id="clockp"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="#ffd34d"/></svg><span id="clock"><i></i></span></div>
   <div class="pill" id="scorep"></div>
   <button class="pill" id="pause" aria-label="Pause">II</button>
 </div>
@@ -65,8 +64,8 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 <script>
 {
 const L={
-nl:{tag:'Een reddingshond-avontuur',h1:'Help Bo, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel voor zonsondergang. Pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
-en:{tag:'A rescue dog adventure',h1:'Help Bo the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter before sunset. Watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
+nl:{tag:'Een reddingshond-avontuur',h1:'Help Bo, de reddingshond, alle verdwaalde pups te vinden.',h2:'Druk op Snuffel: volg het gloeiende pootjesspoor naar een pup.',h3:'Breng ze naar het asiel. Neem de tijd, maar pas op voor ganzen en fietsers!',play:'Spelen',again:'Opnieuw',next:'Volgend level',cont:'Verder',sniff:'Snuffel',home:'ASIEL',found:'Pup gevonden! Breng hem naar het asiel',saved:n=>n+(n>1?' pups':' pup')+' gered!',lvup:'Level omhoog!',upS:'Snellere poten',upN:'Betere neus',upH:'Extra hartje',bone:'Bot',done:n=>'Level '+n+' klaar!',bonus:'Tijdbonus',score:'Score',best:'Record',overT:'De zon is onder...',overH:'Au! Geen hartjes meer',paused:'Pauze',keys:'Pijltjes of WASD om te lopen, spatie om te snuffelen. Op je telefoon: sleep met je duim.',lv:'Lv'},
+en:{tag:'A rescue dog adventure',h1:'Help Bo the rescue dog find every lost puppy.',h2:'Tap Sniff: follow the glowing paw trail to a puppy.',h3:'Bring them to the shelter. Take your time, but watch out for geese and bikes!',play:'Play',again:'Play again',next:'Next level',cont:'Continue',sniff:'Sniff',home:'SHELTER',found:'Puppy found! Bring it to the shelter',saved:n=>n+(n>1?' puppies':' puppy')+' rescued!',lvup:'Level up!',upS:'Faster paws',upN:'Better nose',upH:'Extra heart',bone:'Bone',done:n=>'Level '+n+' cleared!',bonus:'Time bonus',score:'Score',best:'Best',overT:'The sun has set...',overH:'Ouch! Out of hearts',paused:'Paused',keys:'Arrows or WASD to walk, space to sniff. On a phone: drag with your thumb.',lv:'Lv'}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('sn_lang')||((navigator.language||'').toLowerCase().startsWith('nl')?'nl':'en');
 const t=k=>L[lang][k];
@@ -130,12 +129,12 @@ const PAW='<svg viewBox="0 0 20 20" fill="#ffd34d"><ellipse cx="10" cy="13" rx="
 let hudC='';function hud(){const h=S.hearts+'/'+S.maxH+'|'+S.res+'/'+S.total+'|'+S.plv+'|'+S.score+'|'+lang;
  if(h!==hudC){hudC=h;let s='';for(let i=0;i<S.maxH;i++)s+=HEART.replace('F',i<S.hearts?'#ff5a6e':'rgba(255,255,255,.25)');$('hearts').innerHTML=s;
   $('pups').innerHTML=PAW+S.res+'/'+S.total;$('lv').textContent=t('lv')+' '+S.plv;$('scorep').textContent=S.score;$('sniffl').textContent=t('sniff')}
- $('xp').firstChild.style.width=(S.xp/(2+S.plv*2)*100)+'%';$('clock').firstChild.style.width=Math.max(0,100-S.time/S.T*100)+'%';
+ $('xp').firstChild.style.width=(S.xp/(2+S.plv*2)*100)+'%';
  $('sniff').style.setProperty('--p',(sniffCd>0?100-sniffCd/S.cd*100:100)+'%')}
 // cards
 function card(kind,extra){mode=kind==='title'?'title':'card';$('ov').style.display='grid';const b=best();let h='';
  if(kind==='title')h=`<h1>Speurneus</h1><p class="tag">${t('tag')}</p><ol class="how"><li><b>1</b><span>${t('h1')}</span></li><li><b>2</b><span>${t('h2')}</span></li><li><b>3</b><span>${t('h3')}</span></li></ol><button class="btn" id="go">${t('play')}</button><p class="keys">${t('keys')}</p>${b?`<p class="keys">${t('best')}: ${b}</p>`:''}<div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
- if(kind==='done')h=`<h2>${t('done')(S.lvl)}</h2><p>${t('saved')(S.total)}</p><p>${t('bonus')}: +${extra}</p><p class="big">${S.score}</p><button class="btn" id="go">${t('next')}</button>`;
+ if(kind==='done')h=`<h2>${t('done')(S.lvl)}</h2><p>${t('saved')(S.total)}</p><p class="big">${S.score}</p><button class="btn" id="go">${t('next')}</button>`;
  if(kind==='over')h=`<h2>${extra}</h2><p>${t('score')}</p><p class="big">${S.score}</p><p>${t('best')}: ${b}</p><button class="btn" id="go">${t('again')}</button>`;
  if(kind==='pause')h=`<h2>${t('paused')}</h2><button class="btn" id="go">${t('cont')}</button><div class="lang"><button data-l="nl" aria-pressed="${lang==='nl'}">NL</button><button data-l="en" aria-pressed="${lang==='en'}">EN</button></div>`;
  $('card').innerHTML=h;$('card').dataset.k=kind;setTimeout(()=>$('go')&&$('go').focus(),50)}
@@ -175,7 +174,7 @@ function update(dt){S.time+=dt;let ix=(keys.arrowright||keys.d?1:0)-(keys.arrowl
   if(Math.abs(p.x-ox)>.2)p.dir=p.x>ox?1:-1;p.walk+=Math.hypot(p.x-ox,0)>.1?dt*16:0});
  for(const p of pups)if(p.st==='lost'&&Math.hypot(p.x-P.x,p.y-P.y)<46){p.st='follow';order.push(p);S.score+=25;bark();toast(t('found'));burst(p.x,p.y-20,'#ffd34d')}
  if(order.length&&Math.hypot(P.x-drop.x,P.y-drop.y)<62){const k=order.length;order.forEach(p=>{p.st='home';burst(p.x,p.y-20,'#ff7a1a')});order=[];S.res+=k;S.score+=120*k;chime();toast(t('saved')(k));
-  if(S.res>=S.total){const bonus=Math.round((S.T-S.time)*2);S.score+=bonus;if(S.score>best())store.set('sn_best',S.score);setTimeout(()=>mode==='play'&&card('done',bonus),700)}}
+  if(S.res>=S.total){if(S.score>best())store.set('sn_best',S.score);setTimeout(()=>mode==='play'&&card('done'),700)}}
  for(const b of bones)if(!b.got&&Math.hypot(b.x-P.x,b.y-P.y)<28){b.got=1;S.score+=10;S.xp++;snd(1100,.08,'square',.05);burst(b.x,b.y,'#fff');if(S.xp>=2+S.plv*2)upgrade()}
  for(const g of geese){const d=Math.hypot(P.x-g.x,P.y-g.y);g.cool-=dt;
   if(g.ch){if(d>320||g.cool>0)g.ch=0}else if(d<180&&g.cool<=0){g.ch=1;snd(700,.12,'sawtooth',.05,500)}
@@ -184,7 +183,7 @@ function update(dt){S.time+=dt;let ix=(keys.arrowright||keys.d?1:0)-(keys.arrowl
   if(d<26&&P.inv<=0){hit(g.x,g.y);g.cool=2.5;g.ch=0}}
  for(const b of bikes){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<-60)b.x=WW+50;if(b.x>WW+60)b.x=-50;if(b.y<-60)b.y=WH+50;if(b.y>WH+60)b.y=-50;
   if(Math.hypot(b.x-P.x,b.y-P.y)<28&&P.inv<=0)hit(b.x,b.y)}
- if(S.time>=S.T&&mode==='play')endGame(t('overT'))}
+}
 function burst(x,y,c){for(let i=0;i<14;i++){const a=Math.random()*7,s=60+Math.random()*90;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:.7,c})}}
 // drawing
 function E(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill()}
@@ -219,7 +218,7 @@ function shelterD(){const [x,y,w,h]=shelter,top=y+h-80;E(x+w/2,y+h+2,w/2+10,8,'r
  ctx.fillStyle='#ff7a1a';ctx.fillRect(x+w/2-50,top+6,100,22);ctx.fillStyle='#fff';ctx.font='900 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t('home'),x+w/2,top+17.5);
  ctx.fillStyle='#7a4f2a';ctx.fillRect(x+w/2-13,y+h-36,26,36);ctx.fillStyle='#7fb6c9';ctx.fillRect(x+16,top+38,24,20);ctx.fillRect(x+w-40,top+38,24,20)}
 function paw(x,y,a,al,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=al;ctx.fillStyle=c;E(0,0,5,4,c);[[-5,-5],[-1.7,-7.5],[1.7,-7.5],[5,-5]].forEach(p=>{ctx.beginPath();ctx.arc(p[1]*-1,p[0],1.8,0,7);ctx.fill()});ctx.restore()}
-const night=()=>S?Math.max(0,(S.time/S.T-.55)/.45):0;
+const night=()=>0;
 function render(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);const vw=VW/sc,vh=VH/sc;
  cam.x=Math.max(0,Math.min(WW-vw,P.x-vw/2));cam.y=Math.max(0,Math.min(WH-vh,P.y-vh/2-20));if(vw>WW)cam.x=(WW-vw)/2;if(vh>WH)cam.y=(WH-vh)/2;
  const sx=shake>0?(Math.random()-.5)*8:0,sy=shake>0?(Math.random()-.5)*8:0,k=dpr*sc;ctx.setTransform(k,0,0,k,(-cam.x+sx)*k,(-cam.y+sy)*k);
