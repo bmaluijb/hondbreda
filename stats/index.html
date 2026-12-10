@@ -31,13 +31,12 @@ a{color:inherit}
 <body>
 <main>
   <h1>Wie speelde Speurneus?</h1>
-  <p class="sub">Hoeveel mensen het spel Speurneus hebben gespeeld (en hoeveel de website bekeken). <span id="upd"></span></p>
+  <p class="sub">Hoeveel verschillende mensen Speurneus hebben gespeeld. Iemand die vaker speelt telt maar één keer. <span id="upd"></span></p>
 
   <div class="grid">
     <section class="card">
       <h2>Speurneus gespeeld</h2>
       <div class="row"><span class="lbl">Spelers</span><span class="num" id="game-people">…</span></div>
-      <div class="row"><span class="lbl">Keer gespeeld</span><span class="num" id="game-views">…</span></div>
     </section>
     <section class="card">
       <h2>Website</h2>
@@ -56,7 +55,7 @@ a{color:inherit}
   <p class="note">"Mensen" telt elk apparaat één keer, "Bezoeken" telt elke keer dat een pagina opent. Er worden geen cookies of persoonlijke gegevens bewaard. Teller vanaf 10 december 2026. <a href="../">Terug naar de website</a></p>
 </main>
 <script>
-var keys=['site-people','site-views','game-people','game-views'];
+var keys=['site-people','site-views','game-people'];
 function load(){
   keys.forEach(function(k){
     fetch('https://abacus.jasoncameron.dev/get/hondbreda/'+k).then(function(r){return r.json()}).then(function(d){
