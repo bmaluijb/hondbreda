@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bezoekers – Hond Vermist Breda</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2f0,#141012);--card:light-dark(#fff,#211b1d);--ink:light-dark(#151214,#f3eeee);--mute:light-dark(#625a5c,#b7adb0);--line:light-dark(#e2dcdc,#3a3134);--red:#d0101e;--yel:#ffc928;--ok:light-dark(#1e6b3a,#7fd39c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h2{margin:0 0 14px;font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.num{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.lbl{color:var(--mute)}
+.me{margin-top:24px}
+.me p{margin:0 0 12px}
+button{min-height:48px;padding:0 20px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--yel);color:#151214}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.state{font-weight:700;color:var(--ok)}
+.note{color:var(--mute);font-size:14px;margin-top:20px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bezoekers</h1>
+  <p class="sub">Hoeveel mensen de website en het spel Speurneus hebben bekeken. <span id="upd"></span></p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Website</h2>
+      <div class="row"><span class="lbl">Mensen</span><span class="num" id="site-people">…</span></div>
+      <div class="row"><span class="lbl">Bezoeken</span><span class="num" id="site-views">…</span></div>
+    </section>
+    <section class="card">
+      <h2>Spel Speurneus</h2>
+      <div class="row"><span class="lbl">Mensen</span><span class="num" id="game-people">…</span></div>
+      <div class="row"><span class="lbl">Keer gespeeld</span><span class="num" id="game-views">…</span></div>
+    </section>
+  </div>
+
+  <section class="card me">
+    <h2>Jouw eigen bezoeken</h2>
+    <p>Op dit apparaat: <span class="state" id="state">…</span></p>
+    <button id="skip">Tel mij niet mee</button><button class="ghost" id="unskip">Tel mij weer mee</button>
+    <p class="note">Druk één keer op "Tel mij niet mee" op elke telefoon of computer die je zelf gebruikt.</p>
+  </section>
+
+  <p class="note">"Mensen" telt elk apparaat één keer, "Bezoeken" telt elke keer dat een pagina opent. Er worden geen cookies of persoonlijke gegevens bewaard. Teller vanaf 10 december 2026. <a href="../">Terug naar de website</a></p>
+</main>
+<script>
+var keys=['site-people','site-views','game-people','game-views'];
+function load(){
+  keys.forEach(function(k){
+    fetch('https://abacus.jasoncameron.dev/get/hondbreda/'+k).then(function(r){return r.json()}).then(function(d){
+      document.getElementById(k).textContent=(d.value>=0?d.value:0).toLocaleString('nl-NL');
+    }).catch(function(){document.getElementById(k).textContent='?'});
+  });
+  document.getElementById('upd').textContent='Bijgewerkt om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+'.';
+}
+function state(){
+  var s=false;try{s=!!localStorage.getItem('hb_skip')}catch(e){}
+  document.getElementById('state').textContent=s?'je wordt niet meegeteld ✓':'je wordt nog meegeteld';
+}
+document.getElementById('skip').onclick=function(){try{localStorage.setItem('hb_skip','1')}catch(e){}state()};
+document.getElementById('unskip').onclick=function(){try{localStorage.removeItem('hb_skip')}catch(e){}state()};
+load();state();setInterval(load,60000);
+</script>
+</body>
+</html>

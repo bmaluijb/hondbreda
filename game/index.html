@@ -50,9 +50,8 @@ h2{font:400 34px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--acc);te
 @media(max-width:600px){#hud{font-size:13px}.pill{padding:4px 9px;height:30px}#sniff{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
-<!-- Bezoekersteller (GoatCounter, geen cookies). Open de site 1x met #niet-tellen om je eigen bezoeken over te slaan, #wel-tellen om dat terug te zetten. -->
-<script>try{if(location.hash==='#niet-tellen')localStorage.setItem('skipgc','t');if(location.hash==='#wel-tellen')localStorage.removeItem('skipgc');window.goatcounter={no_onload:localStorage.getItem('skipgc')==='t'}}catch(e){}</script>
-<script data-goatcounter="https://hondbreda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Bezoekersteller (geen cookies, geen account). Cijfers: /hondbreda/stats/ . Openen met #niet-tellen slaat dit apparaat over, #wel-tellen zet dat terug. -->
+<script>(function(){try{var h=location.hash,L=localStorage;if(h==='#niet-tellen')L.setItem('hb_skip','1');if(h==='#wel-tellen')L.removeItem('hb_skip');if(L.getItem('hb_skip')||/^(localhost|127\.)/.test(location.hostname))return;var u='https://abacus.jasoncameron.dev/hit/hondbreda/';fetch(u+'game-views',{keepalive:true}).catch(function(){});if(!L.getItem('hb_seen_game')){fetch(u+'game-people',{keepalive:true}).then(function(){L.setItem('hb_seen_game','1')}).catch(function(){})}}catch(e){}})();</script>
 </head>
 <body>
 <canvas id="c"></canvas>
